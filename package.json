@@ -1,6 +1,6 @@
 {
   "name": "anihub-presence-server",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "description": "AniHub Presence Server is a Discord Rich Presence application for AniHub.",
   "type": "module",
   "author": {
@@ -8,10 +8,14 @@
   },
   "main": "dist/main.js",
   "scripts": {
-    "build": "tsc && copyfiles -u 1 src/**/*.html src/**/*.css dist/ && copyfiles -u 1 assets/**/* dist/assets",
+    "build": "npm run build:ts && npm run build:copy",
+    "build:ts": "tsc",
+    "build:copy": "npm run copy:ui && npm run copy:assets",
+    "copy:ui": "copyfiles -u 1 src/**/*.html src/**/*.css dist/",
+    "copy:assets": "copyfiles -u 1 assets/**/* dist/assets",
     "start": "npm run build && electron dist/main.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dist": "npm run build && electron-builder",
+    "build:release": "npm run build && electron-builder",
     "prettier": "prettier --write ."
   },
   "build": {
@@ -59,7 +63,7 @@
   "private": false,
   "devDependencies": {
     "copyfiles": "^2.4.1",
-    "electron": "^45.3.4",
+    "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
     "prettier": "^3.10.1",
     "typescript": "^7.0.2"
