@@ -10,3 +10,10 @@ Make sure Discord is running.
 4. Run .exe file.
 
 Just watch anime, and the activity will work!
+**If it doesn't work, restart your browser or "Presence Server".**
+
+To completely close the app, right-click its icon in the system tray (hidden icons) and exit.
+
+### Preview
+
+![preview](assets/github/preview.png)
