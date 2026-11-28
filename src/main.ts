@@ -26,6 +26,7 @@ function createWindow(iconPath: string) {
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(import.meta.dirname, "electron", "preload.cjs"),
+      additionalArguments: [`--app-version=${app.getVersion()}`],
       nodeIntegration: false,
       contextIsolation: true,
       devTools: false,
@@ -127,6 +128,7 @@ ipcMain.on("preference:anonymity", (_, enabled: boolean) => {
 });
 
 ipcMain.on("preference:autostart", (_, enabled: boolean) => {
+  if (!app.isPackaged) return;
   app.setLoginItemSettings({
     openAtLogin: enabled,
   });

@@ -70,7 +70,7 @@ body {
 .setting-group {
   display: flex;
   flex-direction: column;
-  gap: 10px
+  gap: 10px;
 }
 
 .setting-group-header {
@@ -203,4 +203,16 @@ details[open] .setting-group-header .setting-group-icon {
 
 .anihub-login {
   zoom: 1.2;
+}
+
+.version-info {
+  display: flex;
+  margin-right: auto;
+  align-items: center;
+  position: fixed;
+  bottom: 5px;
+  right: 5px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: small;
 }

@@ -31,6 +31,10 @@ const autoStartPreference = document.querySelector(
   "#autostart",
 ) as HTMLInputElement;
 
+const versionElement = document.querySelector(
+  ".version",
+) as HTMLTextAreaElement;
+
 let avatar: string;
 let username: string;
 let lastDubbingStudioLogo: string = "https://anihub.in.ua/logo-192.png";
@@ -52,6 +56,8 @@ async function initializeSettings() {
     avatar = userData.picture;
     username = userData.nickname;
   }
+
+  versionElement.textContent = `v${window.electron.version()}`;
 
   accountIconPreference.checked = accountIcon;
   dubbingIconPreference.checked = dubbingIcon;
