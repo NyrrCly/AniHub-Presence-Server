@@ -31,7 +31,9 @@ const autoStartPreference = document.querySelector(
   "#autostart",
 ) as HTMLInputElement;
 
-const versionElement = document.querySelector(".version") as HTMLTextAreaElement;
+const versionElement = document.querySelector(
+  ".version",
+) as HTMLTextAreaElement;
 
 let avatar: string;
 let username: string;
@@ -55,7 +57,7 @@ async function initializeSettings() {
     username = userData.nickname;
   }
 
-  versionElement.textContent = `v${window.electron.version()}`
+  versionElement.textContent = `v${window.electron.version()}`;
 
   accountIconPreference.checked = accountIcon;
   dubbingIconPreference.checked = dubbingIcon;

@@ -3,8 +3,8 @@ import { PresenceData } from "../types/types";
 
 const { contextBridge, ipcRenderer } = require("electron");
 
-const versionArg = process.argv.find((arg) => arg.startsWith('--app-version='));
-const appVersion = versionArg ? versionArg.split('=')[1] : 'unknown';
+const versionArg = process.argv.find((arg) => arg.startsWith("--app-version="));
+const appVersion = versionArg ? versionArg.split("=")[1] : "unknown";
 
 contextBridge.exposeInMainWorld("store", {
   getStoreValue: (key: string) => ipcRenderer.invoke("store:get", key),

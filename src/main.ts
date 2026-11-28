@@ -128,7 +128,7 @@ ipcMain.on("preference:anonymity", (_, enabled: boolean) => {
 });
 
 ipcMain.on("preference:autostart", (_, enabled: boolean) => {
-  if(!app.isPackaged) return;
+  if (!app.isPackaged) return;
   app.setLoginItemSettings({
     openAtLogin: enabled,
   });
