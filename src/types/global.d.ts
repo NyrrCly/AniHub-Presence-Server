@@ -21,6 +21,7 @@ declare global {
           dubbingStudioLogo: string,
         ) => void,
       ) => void;
+      version: () => string;
     };
     preference: {
       accountIcon: (enabled: boolean) => void;
